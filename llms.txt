@@ -1,0 +1,24 @@
+# Taiwan Forum MCP
+> MCP server to search public Taiwan forum posts (PTT, Dcard, Bahamut Gamer, Mobile01) by keyword. No API key, no login. Returns JSON titles, URLs, source, timestamp.
+
+## Install
+`uvx taiwan-forum-mcp` or `pip install taiwan-forum-mcp` (Python >=3.9, zero dependencies). MCP client config: {"mcpServers":{"taiwan-forum":{"command":"uvx","args":["taiwan-forum-mcp"]}}} Source: https://github.com/noblelife37-ui/taiwan-forum-mcp — clone and run `python3 server.py` as an MCP stdio server.
+
+## Tools
+- search_ptt_posts(query, board="Gossiping", limit=10): search a PTT board
+- search_dcard_posts(query, limit=10): search Dcard
+- search_bahamut_posts(query, limit=10): search Bahamut (gamer.com.tw)
+- search_mobile01_posts(query, limit=10): search Mobile01 (experimental)
+- search_taiwan_forums(query, limit=5): search PTT+Dcard+Bahamut with per-source status
+
+## Notes
+Public search only. Empty results may mean the source blocked automated access or requires JavaScript; the server reports status honestly instead of fabricating results.
+
+## Requirements and errors
+Python >=3.9, zero dependencies. query 1-200 chars, limit integer 1-20. Per-source min interval 2s, cache 300s.
+Status values: ok / empty (source responded, no match, isError=false) / blocked (403/429, isError=true, retry=false, retry_after_seconds=3600) / error (isError=true, retry=false). Do not auto-retry or use proxies to bypass blocks. Invalid params return JSON-RPC -32602.
+Mobile01 is experimental, often 403, excluded from unified search.
+Compliance: free personal low-frequency read-only use only. Commercial/hosted/paid use requires source authorization or legal review first. This notice does not waive any terms or legal responsibility.
+Circuit breaker: 3 consecutive blocked/error per source opens the circuit for 900s; status=circuit_open, retry=false, source not contacted; half-open probe after cooldown.
+Webhook: not enabled in this version. Future hosted webhook must follow README security definition (HTTPS-only, SSRF checks, HMAC-SHA256 signature header X-Taiwan-Forum-Signature with 300s tolerance, stable Idempotency-Key, bounded retries) and requires source authorization first.
+Coverage: PTT Atom latest ~20 posts per board, Dcard public search API, Bahamut latest board page; no engagement counts; fetched_at is UTC, cached=true within 300s.

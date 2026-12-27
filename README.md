@@ -2,6 +2,25 @@
 
 讓 AI agent 用一個工具搜尋台灣公開論壇貼文：PTT、Dcard、巴哈姆特、Mobile01。回傳乾淨 JSON（標題、連結、來源、查核時間），免金鑰、不用登入、不發文、不碰私人資料。
 
+## Install（安裝）
+```bash
+uvx taiwan-forum-mcp
+```
+MCP client 設定（Claude Desktop / Cursor 等，貼進 mcpServers 設定）：
+```json
+{
+  "mcpServers": {
+    "taiwan-forum": {
+      "command": "uvx",
+      "args": ["taiwan-forum-mcp"]
+    }
+  }
+}
+```
+或 `pip install taiwan-forum-mcp` 後 command 改 `"taiwan-forum-mcp"`、args `[]`。Python >=3.9，零依賴。
+
+想收到後續批次監測／webhook 通知版的消息？到 [GitHub Issues](https://github.com/noblelife37-ui/taiwan-forum-mcp/issues/new/choose) 登記訂閱意願。
+
 ## Tools
 - `search_ptt_posts(query, board="Gossiping", limit=10)`
 - `search_dcard_posts(query, limit=10)`
@@ -21,17 +40,16 @@ MCP stdio，零依賴（Python 3 標準函式庫）。
 ```
 
 ## Limits（誠實標示）
-- 只做公開搜尋頁；來源擋爬蟲、需 JS 渲染或改版時回 `empty`／`blocked`／`error`，不假裝有結果。
-- 2026-12-27 本機實測：PTT、巴哈回 403，Dcard、Mobile01 逾時——此主機直連四站皆未取得結果。正式版需換合法取得方式（如官方 RSS／公開 API／搜尋索引），不繞驗證、不冒充瀏覽器。
+- 只做公開搜尋：PTT 官方 Atom、Dcard 公開 API、巴哈公開板頁、Mobile01 公開搜尋頁（experimental）。來源擋爬蟲、需 JS 渲染或改版時回 `empty`／`blocked`／`error`，不假裝有結果。
+- 機房 IP 可能被來源擋（403），在自己電腦（住宅 IP）跑 stdio 是預期用法；被擋回 `blocked` 明講，不繞驗證、不換代理、不冒充瀏覽器。
 - 尊重各站條款與 robots，低頻使用；不繞登入、不繞驗證碼。
-- v0.3.2，上架包已準備（GitHub `noblelife37-ui`／PyPI `muuuuuuaxti`），尚未發布，等發布者批准。
 <!-- mcp-name: io.github.noblelife37-ui/taiwan-forum-mcp -->
 
 ## Roadmap
 免費版驗證安裝／呼叫量 → 批次關鍵字監測、webhook 通知（付費）。
 
 ## For AI agents
-See `llms.txt`. Install (after release): `uvx taiwan-forum-mcp` or `pip install taiwan-forum-mcp`. From source: clone https://github.com/noblelife37-ui/taiwan-forum-mcp and run `python3 server.py` as MCP stdio server.
+See `llms.txt`. Install: `uvx taiwan-forum-mcp` or `pip install taiwan-forum-mcp`. From source: clone https://github.com/noblelife37-ui/taiwan-forum-mcp and run `python3 server.py` as MCP stdio server.
 
 ## v0.2 被擋解法（2026-12-27）
 - PTT 改官方 Atom feed `https://www.ptt.cc/atom/{board}.xml`；Dcard 改公開 JSON API `/service/api/v2/search/posts`；巴哈改公開哈啦板 `B.php?bsn=`；Mobile01 公開搜尋頁。
@@ -82,7 +100,7 @@ Alma：Settings → MCP Servers → 手動新增 stdio，貼上（路徑改成�
 - 已知條款風險：Dcard 條款禁自動蒐集、PTT 內容非營利授權、Mobile01 轉載需同意、巴哈無 API 解析商業轉售風險最高。
 - 商業、託管、付費、批次監測/webhook 變現前，必須先取得各站授權或法律確認；未取得前不做付費版、不託管代跑。免費驗證不等於商業授權。
 - 18 禁與刪文內容以原站為準；快取 300 秒內可能殘留已刪文標題，使用者自行過濾，勿再散布。
-- 發布權責：發布者為 GitHub `noblelife37-ui`／PyPI `muuuuuuaxti` 帳號持有者本人；上架前須本人批准文案與授權條款，帳號持有者對上架內容與各站條款負責。
+- 發布權責：發布者為 GitHub `noblelife37-ui`／PyPI `muuuuuaxti` 帳號持有者本人，文案與授權條款經本人批准發布，帳號持有者對上架內容與各站條款負責。
 
 ## v0.3.2 Nina 必修 1–3（2026-12-27）：文件／熔斷／webhook 安全定義
 

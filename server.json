@@ -9,7 +9,7 @@
       "transport": {
         "type": "stdio"
       },
-      "version": "0.3.2"
+      "version": "0.3.3"
     }
   ],
   "repository": {
@@ -17,5 +17,5 @@
     "url": "https://github.com/noblelife37-ui/taiwan-forum-mcp"
   },
   "title": "Taiwan Forum MCP",
-  "version": "0.3.2"
+  "version": "0.3.3"
 }
