@@ -1,0 +1,15 @@
+[build-system]
+requires=["setuptools"]
+[project]
+name="taiwan-forum-mcp"
+version="0.3.2"
+description="Search public Taiwan forum posts for AI agents"
+requires-python=">=3.9"
+readme="README.md"
+keywords=["mcp","taiwan","ptt","dcard","bahamut","forum","search"]
+[project.urls]
+Repository="https://github.com/noblelife37-ui/taiwan-forum-mcp"
+[project.scripts]
+taiwan-forum-mcp="server:main"
+[tool.setuptools]
+py-modules=["server"]

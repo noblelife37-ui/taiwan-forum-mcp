@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "description": "Search public PTT, Dcard, Bahamut posts by keyword. No key, no login.",
+  "name": "io.github.noblelife37-ui/taiwan-forum-mcp",
+  "packages": [
+    {
+      "identifier": "taiwan-forum-mcp",
+      "registryType": "pypi",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.3.2"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/noblelife37-ui/taiwan-forum-mcp"
+  },
+  "title": "Taiwan Forum MCP",
+  "version": "0.3.2"
+}
